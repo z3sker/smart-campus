@@ -17,7 +17,9 @@ describe('checkAvailability (baseline)', () => {
   it('rejects bookings longer than 2 hours', () => {
     const r = checkAvailability('room-1', 11 * 60, 11 * 60 + 130, NOW, bookings, false);
     expect(r.available).toBe(false);
-    expect(r.reason).toBe('Bookings cannot be longer than 2 hours.');
+    expect(r.reason).toBe(
+      'Booking is too long: you requested 130 minutes, but the maximum is 120 minutes (2 hours). Please choose an earlier end time.'
+    );
   });
 
   it('rejects a blocked room', () => {

@@ -1,4 +1,5 @@
 import { Booking, AvailabilityResult } from './types';
+export const MAX_BOOKING_MINUTES = 120;
 
 export function minutesToLabel(min: number): string {
   const h = Math.floor(min / 60);
@@ -38,7 +39,13 @@ export function checkAvailability(
   const validationError = validateInterval(start, end, currentTime);
   if (validationError) return { available: false, reason: validationError };
 
-  if (end - start > 120) return { available: false, reason: 'Bookings cannot be longer than 2 hours.' };
+  const duration = end - start;
+  if (duration > MAX_BOOKING_MINUTES) {
+    return {
+      available: false,
+      reason: `Booking is too long: you requested ${duration} minutes, but the maximum is ${MAX_BOOKING_MINUTES} minutes (2 hours). Please choose an earlier end time.`,
+    };
+  }
 
   if (isBlocked) return { available: false, reason: 'This room is currently blocked and cannot be booked.' };
 
