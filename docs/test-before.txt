@@ -1,0 +1,35 @@
+
+> smart-campus-room-checker@0.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /Users/z3sker/Downloads/project
+
+ ✓ src/booking.test.ts (5 tests) 1ms
+ ❯ src/duration.test.ts (8 tests | 1 failed) 5ms
+   × duration validation (Issue #1 / #2) > 121 minutes is rejected and the message names the requested and maximum duration 3ms
+     → expected 'Bookings cannot be longer than 2 hour…' to contain '121 minutes'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/duration.test.ts > duration validation (Issue #1 / #2) > 121 minutes is rejected and the message names the requested and maximum duration
+AssertionError: expected 'Bookings cannot be longer than 2 hour…' to contain '121 minutes'
+
+Expected: "121 minutes"
+Received: "Bookings cannot be longer than 2 hours."
+
+ ❯ src/duration.test.ts:29:22
+     27|     const r = checkAvailability('room-1', START, START + 121, NOW, boo…
+     28|     expect(r.available).toBe(false);
+     29|     expect(r.reason).toContain('121 minutes');
+       |                      ^
+     30|     expect(r.reason).toContain('maximum is 120 minutes');
+     31|     expect(r.conflictsWith).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 12 passed (13)
+   Start at  17:33:59
+   Duration  199ms (transform 34ms, setup 0ms, collect 47ms, tests 6ms, environment 0ms, prepare 80ms)
+
