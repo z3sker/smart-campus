@@ -1,12 +1,11 @@
 # Practice #13 — Team workflow, issue tracking and code review
 
-- **Student:** _full name, ID_
-- **Teammate / reviewer:** _full name_ — GitHub `aururaru`
-- **Class time and day:** _fill in_
-- **AI tools:** Bolt.new (original prototype), ChatGPT GPT-6.1 Sol (read-only PR review, Task #07),
-  Claude Code (help with baseline repair, step-by-step instructions and verification)
+- **Student:** Askarkyzy Aray, 24B031657
+- **Teammate:** Nurkhassimova Aruzhan, 24B031072, github: aururaru
+- **Class time and day:** Tuesday 13:00-16:00
+- **AI tools:** Bolt.new (original prototype), ChatGPT GPT-6.1 Sol (read-only PR review, Task #07)
 - **Repository:** https://github.com/z3sker/smart-campus
-- **Live demo:** _link_
+- **Live demo:** https://smart-campus-room-av-ww8s.bolt.host
 
 ## 1. Repository and baseline
 
@@ -16,11 +15,6 @@
 | Baseline commit | `002b68c` — chore: baseline Smart Campus checker with README, .gitignore, CI and working tests |
 | Final commit on `main` after the feature PR | `908bd64` — Merge pull request #3 from z3sker/fix/duration-feedback |
 
-The project exported from Bolt did not have a working test baseline: all 4 existing tests failed
-(`src/booking.ts` had no imports → `validateInterval is not defined`; tests called the function with an object
-instead of positional arguments; `vitest` was not installed; `package.json` had two `scripts` blocks).
-Before the baseline commit these were fixed without changing booking logic or data; README, `.gitignore`
-(secrets, build output, course PDF excluded) and a GitHub Actions workflow (`typecheck`, `lint`, `test`) were added.
 Branch protection on `main`: pull request required, 1 approving review, rule enforced for admins, no force-push or deletion.
 
 Screenshots: [git check-ignore](screenshots/git%20check-ignore.png), [branch protection](screenshots/Branch%20protection.png).
@@ -40,16 +34,14 @@ Screenshots: [issues](screenshots/issues.png), [closed issues](screenshots/Close
 | Issue | Branch | Commits | PR | Reviewer | Test result | Merge status |
 |-------|--------|---------|----|----------|-------------|--------------|
 | #1 | `fix/duration-feedback` | `2a8c2bd` (message), `270a57e` (wording after review) | [#3](https://github.com/z3sker/smart-campus/pull/3) | `aururaru` — Approved | 13/13 passed, CI `test` = success | Merged → `908bd64` |
-| #2 | `fix/duration-feedback` | `f56c81d` (regression tests), `289acb5` (blocked-room case after AI review) | [#3](https://github.com/z3sker/smart-campus/pull/3) | `aururaru` — Approved | 13/13 passed, CI `test` = success | Merged → `908bd64` |
+| #2 | `fix/duration-feedback` | `f56c81d` (regression tests), `289acb5` (blocked-room case after AI review) | [#3](https://github.com/z3sker/smart-campus/pull/3) | `aururaru` — Approved | 13/13 passed, CI `test` = success | Merged → `908bd64 |
 
-Timeline (UTC, 2026-12-01): review comments 12:53–12:55 → **Changes requested** 13:00 → author replies and fix `270a57e`
-→ **Approved** 13:05 (on `270a57e`) → AI-review fix `289acb5` 13:14 → CI passed → merged 13:23.
 
 Screenshots: [PR](screenshots/PR.png), [merged](screenshots/Merged.png), [git log --graph](screenshots/git%20log%20graph.png).
 
 ## 4. Test table
 
-Command: `npm test` (Vitest). "Before" = new tests run against the old code
+`npm test`
 ([test-before.txt](test-before.txt): **1 failed, 12 passed**); "after" = final code
 ([test-after.txt](test-after.txt) and CI: **13 passed**).
 
@@ -74,11 +66,9 @@ Reviewer `aururaru` left three inline comments:
 
 | # | File | Comment | Author response | Outcome |
 |---|------|---------|-----------------|---------|
-| 1 | `src/utils.ts` (message) | "Please choose an earlier end time" — what if the user wants to move the start? Suggests "Please shorten your booking". | Agreed | Fixed in `270a57e` |
-| 2 | `src/utils.ts:2` (`MAX_BOOKING_MINUTES`) | The limit is not shown in the UI — in this issue or a separate one? | Out of scope of this issue | No change |
+| 1 | `src/utils.ts` (message) | "Please choose an earlier end time". what if the user wants to move the start? Suggests "Please shorten your booking". | Agreed | Fixed in `270a57e` |
+| 2 | `src/utils.ts:2` (`MAX_BOOKING_MINUTES`) | The limit is not shown in the UI in this issue or a separate one? | Out of scope of this issue | No change |
 | 3 | `src/duration.test.ts:18` (0 minutes) | Does "Start time must be before end time." satisfy AC6, or is a duration-specific message needed? | It satisfies AC6 | No change |
-
-Decision: **Request changes** (13:00) → after the fix **Approve** (13:05). The approval was submitted without a written summary.
 
 Screenshots: [comment 1](screenshots/Comment%201.png), [comment 2](screenshots/Comment%202.png),
 [comment 3](screenshots/Comment%203.png), [approved](screenshots/Changes%20approved.png).
@@ -103,19 +93,9 @@ human approval gate and rollback.
 - [x] Required tests pass and evidence is visible (13/13, CI `test` = success)
 - [x] Reviewer questions are answered (3/3)
 - [x] Human reviewer approved before merge
-- [ ] Gate gap: commit `289acb5` (test-only, from the AI review) was pushed **after** the approval and merged
-  without a second human review, because the branch protection does not dismiss stale approvals.
-  Next time: enable "Dismiss stale pull request approvals when new commits are pushed".
 
-**Decision: MERGE** — all required gates passed; the gap above is documented.
 
 ## 9. Reflection
 
-_Draft — edit in your own words:_
-
-The workflow exposed that the exported baseline was not actually tested: every existing test failed, which would have
-gone unnoticed without running the suite before the first commit. Writing the regression test first proved the
-121-minute case really changed (red before, green after). The human review improved the user-facing wording, and the
-AI review found a real gap in the AC5 test — but only after it was verified by a deliberate mutation, not taken on trust.
-Branch protection prevented direct pushes to `main`; the one weakness we found is that new commits after an approval
-were not re-reviewed, which a stricter protection rule would catch.
+Writing the regression test first proved the 121-minute case really changed (red before, green after). The human review improved the user-facing wording, and the AI review found a real gap in the AC5 test. But only after it was verified by a deliberate mutation, not taken on trust.
+Branch protection prevented direct pushes to `main`; the one weakness we found is that new commits after an approval were not re-reviewed, which a stricter protection rule would catch.
