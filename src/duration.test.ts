@@ -63,6 +63,7 @@ describe('bookings remain unchanged (AC5)', () => {
     checkAvailability('r1', START, START + 121, NOW, BOOKINGS, false);
     checkAvailability('r1', 9 * 60 + 30, 10 * 60, NOW, BOOKINGS, false);
     checkAvailability('r1', START, START + 60, NOW, BOOKINGS, false);
+    checkAvailability('r3', START, START + 60, NOW, BOOKINGS, true); // blocked room (r3)
     expect(JSON.stringify(BOOKINGS)).toBe(before);
     expect(JSON.stringify(ROOMS)).toBe(roomsBefore);
   });
