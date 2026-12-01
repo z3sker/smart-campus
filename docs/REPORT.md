@@ -27,14 +27,14 @@ Screenshots: [git check-ignore](screenshots/git%20check-ignore.png), [branch pro
 | [#2](https://github.com/z3sker/smart-campus/issues/2) | Add regression test for a 121-minute booking (related to #1) | `aururaru` | test | Closed by PR #3 |
 
 Both issues state current behavior, expected behavior and acceptance criteria.
-Screenshots: [issues](screenshots/issues.png), [closed issues](screenshots/Closed%20issues.png), board: _add screenshot_.
+Screenshots: [issues](screenshots/issues.png), [closed issues](screenshots/Closed%20issues.png), [board](screenshots/board%201.png).
 
 ## 3. Traceability (evidence matrix)
 
 | Issue | Branch | Commits | PR | Reviewer | Test result | Merge status |
 |-------|--------|---------|----|----------|-------------|--------------|
 | #1 | `fix/duration-feedback` | `2a8c2bd` (message), `270a57e` (wording after review) | [#3](https://github.com/z3sker/smart-campus/pull/3) | `aururaru` — Approved | 13/13 passed, CI `test` = success | Merged → `908bd64` |
-| #2 | `fix/duration-feedback` | `f56c81d` (regression tests), `289acb5` (blocked-room case after AI review) | [#3](https://github.com/z3sker/smart-campus/pull/3) | `aururaru` — Approved | 13/13 passed, CI `test` = success | Merged → `908bd64 |
+| #2 | `fix/duration-feedback` | `f56c81d` (regression tests), `289acb5` (blocked-room case after AI review) | [#3](https://github.com/z3sker/smart-campus/pull/3) | `aururaru` — Approved | 13/13 passed, CI `test` = success | Merged → `908bd64` |
 
 
 Screenshots: [PR](screenshots/PR.png), [merged](screenshots/Merged.png), [git log --graph](screenshots/git%20log%20graph.png).
